@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Admin - Ca Chiếu</title>
+<meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+	name="viewport" />
+<link rel="icon" href="/slider_1-main/image/ok.png" type="image/png">
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <script src="../assets/js/aside.js"></script>
+
+
+<!-- Fonts and icons -->
+<script src="../assets/js/plugin/webfont/webfont.min.js"></script>
+<script>
+        WebFont.load({
+            google: {
+                families: ["Public Sans:300,400,500,600,700"]
+            },
+            custom: {
+                families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular",
+                    "Font Awesome 5 Brands", "simple-line-icons",],
+                urls: ["../assets/css/fonts.min.css"],
+            },
+            active: function () {
+                sessionStorage.fonts = true;
+            },
+        });
+    </script>
+
+
+<!-- Favicon -->
+<link rel="icon" href="/slider_1-main/image/ok.png" type="image/png">
+<!-- DataTables CSS -->
+<link
+	href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css"
+	rel="stylesheet">
+<!-- Tải CSS của Select2 -->
+<link
+	href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+	rel="stylesheet" />
+
+<!-- Tải CSS của DataTables -->
+<link rel="stylesheet"
+	href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css" />
+
+<!-- Tải Bootstrap Icons -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+	rel="stylesheet">
+
+<!-- Tải jQuery từ CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Tải JS của Select2 -->
+<script
+	src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<!-- Tải SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Tải các JS từ thư mục local -->
+<script src="../assets/js/core/popper.min.js"></script>
+<script src="../assets/js/core/bootstrap.min.js"></script>
+<script
+	src="../assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+<script src="../assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+<script src="../assets/js/kaiadmin.min.js"></script>
+<script src="../assets/js/setting-demo2.js"></script>
+<!-- Tải DataTables -->
+<script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
+<!-- CSS Files -->
+<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/plugins.min.css">
+<link rel="stylesheet" href="../assets/css/kaiadmin.min.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<style>
+.customBtnDelete {
+	background-color: #dd103a;
+	color: white;
+	border: none;
+	padding: 5px 10px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 20px;
+	margin: 4px 2px;
+	cursor: pointer;
+	border-radius: 5px;
+}
+
+.customUpdate {
+	background-color: #66ba4b;
+	color: white;
+	border: none;
+	padding: 5px 10px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 20px;
+	margin: 4px 2px;
+	cursor: pointer;
+	border-radius: 5px;
+}
+
+.customUpdate:focus {
+	color: #ffff;
+}
+
+.customUpdate:hover {
+	color: #fff;
+}
+
+.modal-title-custom {
+	font-size: 45px;
+	font-weight: 700;
+	color: #ff4971;
+}
+
+.notNull {
+	color: red;
+	font-size: 20px;
+}
+
+form label {
+	font-size: 25px;
+	color: black;
+	font-weight: 500;
+}
+
+.customTitleListMovie {
+	font-weight: 900;
+	font-size: 30px;
+	color: #ff4971;
+    font-family: 'Noto Sans', sans-serif;
+}
+
+
+.customAdd {
+	background-color: #58ba45;
+	color: white;
+	border: none;
+	padding: 5px 10px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 15px;
+	margin: 4px 2px;
+	cursor: pointer;
+	border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+	<div class="wrapper">
+		<div th:replace="~{adminViews/aside:: .sidebar}"></div>
+
+		<div class="main-panel">
+
+			<div class="container m-0">
+				<div class="page-inner m-0">
+
+					<div class="container mt-5">
+
+						<div class="modal fade" id="addShowtimeModal" tabindex="-1"
+							aria-labelledby="addShowtimeModalLabel" aria-hidden="true">
+							<div class="modal-dialog modal-lg">
+								<div class="modal-content">
+									<div class="modal-header">
+											<span class="fs-5 modal-title-custom" id="staticBackdropLabel">Thêm
+										Ca Chiếu</span>
+										<button type="button" class="btn-close"
+											data-bs-dismiss="modal" aria-label="Close"></button>
+									</div>
+									<div class="modal-body">
+										<form th:action="@{/add-showtime}" method="post">
+											<!-- Tạo một row cho form -->
+											<div class="row">
+												<!-- Chọn Tên Phim -->
+												<div class="col-12 col-sm-6 col-md-4 mb-3">
+													<label for="movieName" class="form-label">Tên Phim<span
+														class="text-danger"> *</span></label> <select class="form-select"
+														id="movieName" name="movieId"
+														onchange="toggleBookingStartDate()"
+														th:value="${showtimeBean.movieId}">
+														<option value="" disabled selected>Chọn Phim</option>
+														<option th:each="movie : ${movies}"
+															th:value="${movie.movieId}"
+															th:data-image="${movie.image}"
+															th:data-content="${movie.content}"
+															th:text="${movie.movieName}"></option>
+													</select>
+													<p class="text-danger" th:errors="*{showtimeBean.movieId}"></p>
+
+
+													<style>
+/* Đảm bảo modal không bị che */
+.modal-content {
+	overflow: visible;
+}
+
+/* Select2 trong modal */
+.select2-container {
+	z-index: 1050; /* Cao hơn modal */
+}
+
+.select2-container .select2-results__option {
+	padding: 5px 10px;
+	display: flex; /* Sử dụng flexbox để căn chỉnh nội dung */
+	align-items: center;
+}
+
+.select2-container .select2-results__option img {
+	width: 60px; /* Chiều rộng cố định */
+	height: 60px; /* Chiều cao cố định */
+	object-fit: cover; /* Cắt và chỉnh hình ảnh vừa với kích thước */
+	border-radius: 4px; /* Bo tròn góc */
+	display: block; /* Đảm bảo hiển thị dạng khối */
+}
+</style>
+
+													<script>
+                                                $(document).ready(function () {
+                                                    $('#movieName').select2({
+                                                        templateResult: formatMovieOption, // Hiển thị hình ảnh và tên phim trong danh sách
+                                                        templateSelection: formatMovieSelection, // Hiển thị tên phim khi được chọn
+                                                        escapeMarkup: function (markup) {
+                                                            return markup; // Cho phép HTML trong dropdown
+                                                        },
+                                                        dropdownParent: $('#addShowtimeModal'), // Gắn dropdown vào modal
+                                                        width: '100%', // Chiều rộng full
+                                                        matcher: function (params, data) {
+                                                            // Tìm kiếm theo tên phim hoặc nội dung
+                                                            if ($.trim(params.term) === '') {
+                                                                return data; // Nếu không nhập gì, hiển thị toàn bộ
+                                                            }
+
+                                                            // Lấy dữ liệu từ data-content
+                                                            var content = $(data.element).data('content') || '';
+                                                            var text = data.text || '';
+
+                                                            // Kiểm tra xem cụm từ tìm kiếm có khớp với tên phim hoặc nội dung
+                                                            if (text.toLowerCase().indexOf(params.term.toLowerCase()) > -1 ||
+                                                                content.toLowerCase().indexOf(params.term.toLowerCase()) > -1) {
+                                                                return data;
+                                                            }
+
+                                                            return null; // Ẩn các kết quả không phù hợp
+                                                        }
+                                                    });
+
+                                                    function formatMovieOption(movie) {
+                                                        if (!movie.id) {
+                                                            return movie.text; // Nếu không có giá trị, trả về text mặc định
+                                                        }
+
+                                                        // Lấy hình ảnh từ thuộc tính data-image
+                                                        var imageUrl = $(movie.element).data('image');
+
+                                                        var markup = `
+    <div class="d-flex align-items-center">
+        <img src="${imageUrl}" alt="movie image" class="me-2"
+        style="width: 60px; height: 60px;
+        object-fit: cover; border-radius: 4px; display: block;">
+        <span>${movie.text}</span>
+    </div>
+`;
+
+                                                        return markup;
+                                                    }
+
+                                                    function formatMovieSelection(movie) {
+                                                        return movie.text; // Chỉ hiển thị tên phim khi được chọn
+                                                    }
+                                                });
+
+                                            </script>
+
+												</div>
+
+												<div class="col-12 col-sm-6 col-md-4 mb-3">
+													<label for="cinemaName" class="form-label">Rạp
+														Chiếu <span class="text-danger">*</span>
+													</label> <select class="form-select" id="cinemaName"
+														name="cinemaId" onchange="loadRooms()">
+														<option value="" disabled selected>Chọn Rạp</option>
+														<option th:each="cinema : ${cinemas}"
+															th:value="${cinema.cinemaId}"
+															th:text="${cinema.cinemaName}"></option>
+													</select>
+													<p class="text-danger" th:errors="*{showtimeBean.cinemaId}"></p>
+												</div>
+												<!-- Chọn Phòng -->
+												<div class="col-12 col-sm-6 col-md-4 mb-3">
+													<label for="roomName" class="form-label">Phòng <span
+														class="text-danger">*</span></label> <select class="form-select"
+														id="roomName" name="roomId">
+														<option value="" disabled selected>Chọn Phòng</option>
+													</select>
+													<p class="text-danger" th:errors="*{showtimeBean.roomId}"></p>
+												</div>
+												<div class="col-12 col-sm-6 col-md-4 mb-3">
+													<label for="showDate" class="form-label">Ngày Chiếu
+														<span class="text-danger">*</span>
+													</label> <input type="date" class="form-control" id="showDate"
+														name="showDate" th:value="${showtimeBean.showDate}" />
+													<p class="text-danger"
+														th:if="${#fields.hasErrors('showtimeBean.showDate')}"
+														th:errors="*{showtimeBean.showDate}"></p>
+
+												</div>
+
+												<!-- Chọn Thời Gian Bắt Đầu -->
+												<div class="col-12 col-sm-6 col-md-4 mb-3">
+													<label for="startTime" class="form-label">Thời Gian
+														Bắt Đầu <span class="text-danger">*</span>
+													</label> <input type="time" class="form-control" id="startTime"
+														name="startTime" th:value="${showtimeBean.startTime}" />
+													<p class="text-danger"
+														th:if="${#fields.hasErrors('showtimeBean.startTime')}"
+														th:errors="*{showtimeBean.startTime}"></p>
+
+												</div>
+
+												<!-- Chọn Thời Gian Kết Thúc -->
+												<div class="col-12 col-sm-6 col-md-4 mb-3">
+													<label for="endTime" class="form-label">Thời Gian
+														Kết Thúc <span class="text-danger">*</span>
+													</label> <input type="time" class="form-control" id="endTime"
+														name="endTime" th:value="${showtimeBean.endTime}"
+														step="60" />
+													<p class="text-danger"
+														th:if="${#fields.hasErrors('showtimeBean.endTime')}"
+														th:errors="*{showtimeBean.endTime}"></p>
+
+												</div>
+
+												<!-- Chọn Ngày Đặt Vé -->
+												<div class="col-12 col-sm-6 col-md-4 mb-3"
+													id="bookingStartDateField">
+													<label for="bookingStartDate" class="form-label">Ngày
+														Bắt Đầu Đặt Vé <span class="text-danger">*</span>
+													</label> <input type="date" class="form-control"
+														id="bookingStartDate" name="bookingStartDate"
+														th:value="${showtimeBean.bookingStartDate}" />
+													<p class="text-danger"
+														th:if="${#fields.hasErrors('showtimeBean.bookingStartDate')}"
+														th:errors="*{showtimeBean.bookingStartDate}"></p>
+												</div>
+											</div>
+											<!-- End .row -->
+
+											<!-- Nút Submit -->
+
+											<div
+												style="display: flex; justify-content: flex-end; gap: 10px;">
+												<button type="submit" class="btn"
+													style="background-color: #58ba45; color: white;">
+													<i class="bi bi-plus-square me-1"></i>Thêm Ca Chiếu
+												</button>
+												<button type="button" class="btn"
+													style="background-color: #6861ce; color: white;"
+													onclick="resetFormFields()">
+													<i class="bi bi-arrow-clockwise me-1"></i>Làm Mới
+												</button>
+
+											</div>
+
+
+										</form>
+
+
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="modal fade" id="deletedShowtimesModal" tabindex="-1"
+							aria-labelledby="deletedShowtimesModalLabel" aria-hidden="true">
+							<div class="modal-dialog modal-xl">
+								<div class="modal-content">
+									<div class="modal-header">
+											<span class="fs-5 modal-title-custom" id="staticBackdropLabel">Danh sách ca chiếu đã xóa
+										</span>
+										<button type="button" class="btn-close"
+											data-bs-dismiss="modal" aria-label="Close"></button>
+									</div>
+									<div class="modal-body"
+										style="max-height: 400px; overflow-y: auto;">
+										<!-- Thêm class "dataTable" và "table-striped" để DataTables nhận diện bảng và tạo màu sắc cho dòng chẵn lẻ -->
+										<table id="deletedShowtimesTable"
+											class="table table-bordered table-striped">
+											<thead>
+												<tr>
+													<th class="text-center">STT</th>
+													<th class="text-center">Phòng</th>
+													<th class="text-center">Tên Phim</th>
+													<th class="text-center">Ngày Chiếu</th>
+													<th class="text-center">Rạp Chiếu</th>
+													<th class="text-center">Khung giờ</th>
+													<th>Hành động</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr th:each="showtime, stat : ${deletedShowtimes}">
+													<td th:text="${stat.index + 1}" class="text-center"></td>
+													<!-- Hiển thị số thứ tự -->
+													<td th:text="${showtime.room.roomName}" class="text-center"></td>
+													<td th:text="${showtime.movie.movieName}" class="text-center"></td>
+													<td class="text-center"
+														th:text="${#temporals.format(showtime.showDate, 'dd-MM-yyyy')}"></td>
+													<td th:text="${showtime.cinemaInformation.cinemaName}" class="text-center"></td>
+													<!-- Hiển thị tên rạp -->
+													<td
+														th:text="${showtime.startTime} + ' - ' + ${showtime.endTime}" class="text-center"></td>
+													<td class="text-center">
+														<form
+															th:action="@{/restore-showtime/{showtimeId}(showtimeId=${showtime.showtimeId})}"
+															method="post">
+															<button type="submit" class="btn btn-success">
+																<i class="bi bi-arrow-repeat"></i>
+															</button>
+														</form>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Table -->
+						<div class="w-100 text-center">
+												<span class="modal-title-custom" id="staticBackdropLabel" style="font-size: 30px;">Danh Sách Ca Chiếu</span>
+
+						</div>
+						<div class="container">
+
+							<div class="table-responsive">
+								<!-- Modal Trigger Button -->
+
+								<button type="button" class="customAdd float-lg-start d-flex"
+									data-bs-toggle="modal" data-bs-target="#addShowtimeModal">
+									<i class="bi bi-plus-square me-1"></i>Thêm Ca Chiếu
+								</button>
+								<button type="button" class="customAdd float-lg-start d-flex"
+									style="background-color: blue" data-bs-toggle="modal"
+									data-bs-target="#deletedShowtimesModal">
+									<i class="bi bi-arrow-repeat"></i>Khôi phục
+								</button>
+
+
+								<table id="myTable" class="table table-striped custom-table">
+									<thead>
+										<tr>
+											<th class="text-center">STT</th>
+											<th class="text-center">Phòng</th>
+											<th class="text-center">Tên Phim</th>
+											<th class="text-center">Ngày Chiếu</th>
+											<th class="text-center">Rạp Chiếu</th>
+											<th class="text-center">Khung giờ</th>
+											<th class="text-center">Hành động</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr th:each="showtime, stat : ${showtimes}">
+											<td th:text="${stat.index + 1}" class="text-center"></td>
+											<!-- Hiển thị số thứ tự -->
+											<td th:text="${showtime.room.roomName}" class="text-center"></td>
+											<td th:text="${showtime.movie.movieName}" class="text-center"></td>
+											<td class="text-center"
+												th:text="${#temporals.format(showtime.showDate, 'dd-MM-yyyy')}"></td>
+											<td th:text="${showtime.cinemaInformation.cinemaName}" class="text-center"></td>
+											<!-- Hiển thị tên rạp -->
+											<td
+												th:text="${showtime.startTime} + ' - ' + ${showtime.endTime}" class="text-center"></td>
+											<td>
+												<div class="d-flex justify-content-center gap-2">
+													<form th:action="@{/delete-showtime}" method="post"
+														class="delete-form">
+														<input type="hidden" name="showtimeId"
+															th:value="${showtime.showtimeId}" />
+														<button type="submit" class="customBtnDelete deleteBtn">
+															<i class="bi bi-trash"></i>
+														</button>
+													</form>
+												</div>
+											</td>
+
+
+										</tr>
+									</tbody>
+
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<style>
+/* Tùy chỉnh màu sắc của dòng chẵn và lẻ */
+.table-striped tbody tr:nth-child(odd) {
+	background-color: #f2f2f2; /* Màu xám nhạt */
+}
+
+.table-striped tbody tr:nth-child(even) {
+	background-color: #ffffff; /* Màu trắng */
+}
+</style>
+	<script>
+    document.querySelectorAll(".deleteBtn").forEach(button => {
+        button.addEventListener("click", function (event) {
+            const form = this.closest("form");
+            const showtimeId = form.querySelector("input[name='showtimeId']").value;
+
+            // Sử dụng SweetAlert để xác nhận xóa
+            Swal.fire({
+            	 title: 'Xác nhận xóa',
+                 text: "Bạn có chắc chắn muốn xóa không?",
+                 icon: 'warning',
+                 showCancelButton: true,
+                 confirmButtonColor: '#3085d6',
+                 cancelButtonColor: '#d33',
+                 confirmButtonText: 'Xóa',
+                 cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Nếu người dùng nhấn "Có, xóa nó!", gửi form
+                    form.submit();
+                }
+            });
+
+            // Ngừng hành động mặc định để tránh gửi form ngay lập tức
+            event.preventDefault();
+        });
+    });
+</script>
+
+	<script>
+    function resetFormFields() {
+        document.getElementById('movieName').selectedIndex = 0; // Reset dropdown phim
+        document.getElementById('cinemaName').selectedIndex = 0; // Reset dropdown rạp
+        document.getElementById('roomName').selectedIndex = 0; // Reset dropdown phòng
+        document.getElementById('showDate').value = ''; // Reset date picker
+        document.getElementById('startTime').value = ''; // Reset start time picker
+        document.getElementById('endTime').value = ''; // Reset end time picker
+        document.getElementById('bookingStartDate').value = ''; 
+        $('#movieName').val(null).trigger('change'); // Reset select2 và cập nhật lại giao diện
+
+        // Reset booking start date picker
+    }
+
+    function loadRooms() {
+        var cinemaId = document.getElementById("cinemaName").value;
+
+        if (cinemaId) {
+            // Gửi yêu cầu Ajax đến server để lấy danh sách phòng của rạp
+            fetch('/get-rooms-by-cinema/' + cinemaId)
+                .then(response => {
+                    // Kiểm tra nếu response là JSON hợp lệ
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Data received:", data); // Log dữ liệu nhận được
+
+                    var roomSelect = document.getElementById("roomName");
+                    roomSelect.innerHTML = '<option value="" disabled selected>Chọn Phòng</option>'; // Reset list phòng
+
+                    // Kiểm tra nếu data hợp lệ và là mảng
+                    if (Array.isArray(data) && data.length > 0) {
+                        data.forEach(room => {
+                            var option = document.createElement("option");
+                            option.value = room.roomId;
+                            option.textContent = room.roomName;
+                            roomSelect.appendChild(option);
+                        });
+                    } else {
+                        console.error('Không có phòng cho rạp này hoặc dữ liệu trả về không hợp lệ');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading rooms:', error);
+                    alert('Có lỗi khi tải phòng. Vui lòng thử lại.');
+                });
+        }
+    }
+
+</script>
+	<script>
+    document.getElementById('movieName').addEventListener('change', function () {
+        const movieId = this.value; // Lấy movieId từ select box
+        const bookingStartDateInput = document.getElementById('bookingStartDateField'); // Trường ngày dự kiến đặt vé
+
+        // Gọi API để kiểm tra xem phim đã có suất chiếu chưa
+        fetch(`/check-movie-showtime/${movieId}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);  // In ra kết quả của API
+            if (data.isShowtimeExist) {
+                bookingStartDateInput.style.display = 'none';
+            } else {
+                bookingStartDateInput.style.display = 'block';
+            }
+        })
+        .catch(error => {
+            console.error('Error checking movie showtime:', error);
+            bookingStartDateInput.style.display = 'block'; // Hiển thị nếu có lỗi
+        });
+
+    });
+
+</script>
+	<!-- Hiển thị thông báo lỗi nếu có -->
+	<th:block th:if="${errorMessage}">
+		<script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Thêm mới thất bại!',
+                text: 'Vui lòng kiểm tra lại các trường đã điền!',  <!-- Thông báo lỗi -->
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Hiển thị modal thêm suất chiếu
+                    $('#addShowtimeModal').modal('show');
+                }
+            });
+        </script>
+	</th:block>
+	<th:block th:if="${xoaMessage}">
+		<script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Xóa thành công!',
+            text: /*[${xoaMessage}]*/ 'Suất chiếu đã được xóa thành công!',
+        });
+    </script>
+	</th:block>
+
+	<th:block th:if="${khoiphucMessage}">
+		<script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Khôi phục thành công!',
+            text: /*[${khoiphucMessage}]*/ 'Suất chiếu đã được khôi phục thành công!',
+        });
+    </script>
+	</th:block>
+	<th:block th:if="${updatefailMessage}">
+		<script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Cập nhật thất bại!',
+                text: /*[${updatefailMessage}]*/ 'Vui lòng kiểm tra lại các trường đã điền!',  <!-- Hiển thị thông báo lỗi từ controller -->
+            });
+        </script>
+	</th:block>
+	<th:block th:if="${kothexoaMessage}">
+		<script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Xóa thất bại!',
+                text: /*[${kothexoaMessage}]*/ 'Không thể xóa suất chiếu đã có vé đã bán!',  <!-- Hiển thị thông báo lỗi từ controller -->
+            });
+        </script>
+	</th:block>
+	<th:block th:if="${successMessage}">
+		<script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Thêm mới thành công!',
+            text: /*[${successMessage}]*/ 'Ca chiếu đã được thêm thành công!',
+        });
+    </script>
+	</th:block>
+	<th:block th:if="${updateMessage}">
+		<script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Cập nhật thành công!',
+                text: /*[${updateMessage}]*/ 'Thành công!',
+            });
+        </script>
+	</th:block>
+	<th:block th:if="${deleteMessage}">
+		<script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Xóa thành công!',
+                text: /*[${deleteMessage}]*/ 'Thành công!',
+            });
+        </script>
+	</th:block>
+	<script>
+    $(document).ready(function () {
+        $('#myTable').DataTable({
+            "language": {
+                "sSearch": "Tìm kiếm:", // "Search"
+                "sLengthMenu": "Hiển thị _MENU_ mục", // "Show _MENU_ entries"
+                "sInfo": "Đang hiển thị từ _START_ đến _END_ trong tổng số _TOTAL_ mục", // "Showing _START_ to _END_ of _TOTAL_ entries"
+                "sInfoEmpty": "Không có mục nào", // "Showing 0 to 0 of 0 entries"
+                "sInfoFiltered": "(lọc từ _MAX_ mục)",
+                "sEmptyTable": "Không có dữ liệu", // Thông báo nếu bảng không có dữ liệu
+                "sZeroRecords": "Không tìm thấy",  // Thông báo tìm kiếm không có kết quả
+
+                "sInfoPostFix": "", // Không thay đổi
+                "oPaginate": {
+                    "sFirst": "Đầu tiên", // "First"
+                    "sPrevious": "Trước", // "Previous"
+                    "sNext": "Tiếp theo", // "Next"
+                    "sLast": "Cuối cùng" // "Last"
+                },
+                "oAria": {
+                    "sSortAscending": ": Kích hoạt để sắp xếp theo thứ tự tăng dần", // ": activate to sort column ascending"
+                    "sSortDescending": ": Kích hoạt để sắp xếp theo thứ tự giảm dần" // ": activate to sort column descending"
+                }
+            }
+        });
+    });
+
+</script>
+	<script>
+    $(document).ready(function() {
+        // Khởi tạo DataTables cho bảng có id là "deletedShowtimesTable"
+        $('#deletedShowtimesTable').DataTable({
+            "language": {
+                "sSearch": "Tìm kiếm:", // "Search"
+                "sLengthMenu": "Hiển thị _MENU_ mục", // "Show _MENU_ entries"
+                "sInfo": "Đang hiển thị từ _START_ đến _END_ trong tổng số _TOTAL_ mục", // "Showing _START_ to _END_ of _TOTAL_ entries"
+                "sInfoEmpty": "Không có mục nào", // "Showing 0 to 0 of 0 entries"
+                "sInfoFiltered": "(lọc từ _MAX_ mục)",
+                "sEmptyTable": "Không có dữ liệu", // Thông báo nếu bảng không có dữ liệu
+                "sZeroRecords": "Không tìm thấy",  // Thông báo tìm kiếm không có kết quả
+
+                "sInfoPostFix": "", // Không thay đổi
+                "oPaginate": {
+                    "sFirst": "Đầu tiên", // "First"
+                    "sPrevious": "Trước", // "Previous"
+                    "sNext": "Tiếp theo", // "Next"
+                    "sLast": "Cuối cùng" // "Last"
+                },
+                "oAria": {
+                    "sSortAscending": ": Kích hoạt để sắp xếp theo thứ tự tăng dần", // ": activate to sort column ascending"
+                    "sSortDescending": ": Kích hoạt để sắp xếp theo thứ tự giảm dần" // ": activate to sort column descending"
+                }
+            }
+        });
+    });
+</script>
+	<script>
+function toggleBookingStartDate() {
+    const movieId = $('#movieName').val(); // Lấy ID phim được chọn
+    if (movieId) {
+        // Gửi AJAX tới API để kiểm tra trạng thái phim
+        $.ajax({
+            url: `/check-movie-showtime/${movieId}`,
+            method: 'GET',
+            success: function (hasShowtime) {
+                // Ẩn/hiện trường "Ngày dự kiến đặt vé" dựa trên kết quả
+                if (hasShowtime) {
+                    $('#bookingStartDateField').hide(); // Ẩn trường nếu phim có suất chiếu
+                } else {
+                    $('#bookingStartDateField').show(); // Hiện trường nếu phim chưa có suất chiếu
+                }
+            },
+            error: function () {
+                alert('Không thể kiểm tra trạng thái phim.');
+            }
+        });
+    } else {
+        $('#bookingStartDateField').show(); // Hiện mặc định nếu không chọn phim
+    }
+}
+
+</script>
+</body>
+</html>

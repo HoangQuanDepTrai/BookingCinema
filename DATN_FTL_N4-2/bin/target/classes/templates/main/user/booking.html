@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt ghế - For The Love</title>
+    <link rel="icon" href="/slider_1-main/image/ok.png" type="image/png">
+
+    <link rel="stylesheet" href="/slider_1-main/css/style.css">
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+            crossorigin="anonymous">
+    <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            crossorigin="anonymous"></script>
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+            rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- SweetAlert CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="/slider_1-main/css/datve2.css">
+
+
+</head>
+
+<body>
+<!-- Loading... -->
+
+<div th:replace="userViews/loader-booking:: .loader-template"></div>
+
+<div th:replace="userViews/header:: .navbar"></div>
+
+<div class="div-top"></div>
+<!-- Thêm hình ảnh background -->
+<div class="background-container" th:each="movie : ${movies}">
+    <img th:src="${movie.image_bg}" alt="Background"
+         class="background-img-datVe">
+    <!-- Nội dung khác của bạn ở đây -->
+</div>
+
+
+<div id="seatMapContainer" class="pb-5">
+
+    <div class="container">
+        <div>
+            <button id="backButton">
+                <i class="bi bi-chevron-double-left"></i>
+            </button>
+        </div>
+        <div th:each="movie : ${movies}">
+            <h1 class="text-center my-4 datVeFontName"
+                th:text="${movie.movieName}"></h1>
+
+        </div>
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="screen">MÀN HÌNH</div>
+                <div class="row g-0">
+                    <div class="col-lg-1"></div>
+                    <div class="col-lg-10 d-flex seat-container flex-wrap justify-content-center">
+                        <div class="seat-container d-flex flex-wrap justify-content-center">
+                            <div th:each="seat : ${seats}" class="seat-wrapper">
+                                <button class="seat"
+                                        th:text="${seat.seatName}"
+                                        th:classappend="${#lists.contains(bookedSeatNames, seat.seatId.toString()) ? 'seat-booked' : (seat.status.toLowerCase() == 'vip' ? 'seat-vip' : '')}"
+                                        th:disabled="${#lists.contains(bookedSeatNames, seat.seatId.toString()) ? 'true' : 'false'}"
+                                        th:value="${seat.seatPrice}"
+                                        th:attr="data-seat-id=${seat.seatId}"
+                                        onclick="selectSeat(this)">
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-1"></div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12" style="display: flex; align-items: center;">
+                        <div id="selectedSeatsDisplay" style="color: #fff;width: 100%;" class="text-center">
+                            Tất cả ghế được chọn!
+                        </div>
+                        <div>
+                            <button id="cancelAllSeatsButton" class="customRemoveAllSeat">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-separator col-lg-1">
+                <div class="separator"></div>
+            </div>
+
+            <div class="col-lg-4 mt-3">
+                <h3 class="datVeFont">Thông tin phim</h3>
+                <ul class="list-unstyled ms-1">
+                    <!-- Duyệt qua danh sách ca chiếu -->
+                    <li th:each="showtime : ${showtimes}">
+                        <p style="display:none;">Showtime ID: <strong><span
+                                th:text="${showtime.showtimeId}"></span></strong></p>
+                        Giới hạn độ tuổi: <strong><span th:text="${showtime.ageRestriction} + '+'"></span></strong><br/>
+                        Ngày chiếu:<strong> <span
+                            th:text="${#temporals.format(showtime.showDate, 'dd-MM-yyyy')} + (iterStat.last ? '.' : ', ')"></span></strong><br/>
+                        Thời gian chiếu:<strong> <span
+                            th:text="${showtime.startTime} + ' ~ ' + ${showtime.endTime}"></span></strong><br/>
+                        Phòng chiếu:<strong> <span th:text="${showtime.roomName}"></span></strong><br/>
+                        Thể loại phim:<strong> <span th:text="${showtime.genre}"></span></strong><br/>
+                    </li>
+
+                </ul>
+
+                <h4 class="mt-4 datVeFont">Chú thích</h4>
+                <div class="legend-container">
+                    <div class="d-flex align-items-center">
+                        <span class="seat regular seat-small" th:data-price="${regularPrice}"></span>
+                        Giá ghế thường - <span id="regularPrice" class="mx-1"></span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="seat vip seat-small" th:data-price="${vipPrice}"></span>
+                        Giá ghế VIP - <span id="vipPrice" class="mx-1"></span>
+                    </div>
+
+                    <script>
+                        // Lấy giá trị từ thuộc tính data-price
+                        const regularPrice = parseInt(document.querySelector('.seat.regular').getAttribute('data-price'));
+                        const vipPrice = parseInt(document.querySelector('.seat.vip').getAttribute('data-price'));
+
+                        // Sử dụng Intl.NumberFormat để định dạng tiền tệ với đơn vị "VND"
+                        const formatCurrency = (amount) => {
+                            const formattedAmount = new Intl.NumberFormat('vi-VN').format(amount); // Định dạng số
+                            return formattedAmount + ' VND'; // Thêm "VND" vào cuối giá trị
+                        };
+
+                        // Đưa giá đã được định dạng lên thẻ span tương ứng
+                        document.getElementById('regularPrice').textContent = formatCurrency(regularPrice);
+                        document.getElementById('vipPrice').textContent = formatCurrency(vipPrice);
+                    </script>
+
+
+                    <div class="d-flex align-items-center">
+                        <span class="seat disabled seat-small"></span> Đã đặt
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="seat selected2 seat-small"></span> Ghế bạn đang chọn
+                    </div>
+                </div>
+
+                <div class="datveSpanVND">
+                    <h4 class="mt-3 datVeFont"></h4>
+                    <div id="totalAmount">
+                        0<span class="spanVND"> VND</span>
+                    </div>
+                </div>
+                <button class="mt-3 btnDatVe-seat" onclick="confirmBooking()">Đặt
+                        vé
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="comboModal" tabindex="-1"
+     aria-labelledby="comboModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-datVe">
+        <div class="modal-content modal-content-datVe">
+            <div class="modal-header">
+                <h5 class="modal-title" id="comboModalLabel">Combo Bắp Nước Hạng Nhất</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body modal-body-datVe">
+                <div class="draggable-content" th:each="product : ${products}">
+                    <div class="row mb-4">
+                        <div class="col-md-5 mb-3 mb-md-0">
+                            <img th:src="${product.productImage}" class="img-fluid rounded"
+                                 alt="Hình ảnh Combo Bắp Nước">
+                        </div>
+                        <div class="col-md-7">
+                            <h5 class="mb-3 mt-3 customProduct_title" th:text="${product.productName}"></h5>
+                            <h5 class="mb-3 mt-3 product-id" th:text="${product.productId}" style="display: none;"></h5>
+
+                            <!-- Price element with a unique ID -->
+                            <p class="price mb-3" style="font-size: 1.25rem; font-weight: bold;" th:text="${product.productPrice}" id="product-price-${product.productId}"></p>
+
+                            <!-- Hidden element to store the formatted price -->
+                            <p id="formatted-price-${product.productId}" style="display:none;"></p>
+
+                            <script>
+                                document.addEventListener("DOMContentLoaded", function () {
+                                    const priceElements = document.querySelectorAll('.price');
+
+                                    priceElements.forEach(priceElement => {
+                                        const priceValue = priceElement.textContent.trim();
+
+                                        // Loại bỏ ký tự không phải số, ký hiệu tiền tệ và dấu cách
+                                        const cleanedValue = priceValue.replace(/[^\d,.-]/g, '').replace(",", ".");
+
+                                        // Kiểm tra nếu giá trị đã làm sạch là số hợp lệ
+                                        if (cleanedValue && !isNaN(cleanedValue)) {
+                                            // Chuyển đổi giá trị đã làm sạch thành số
+                                            const numericPrice = parseFloat(cleanedValue);
+
+                                            const numericPriceUp = parseFloat(cleanedValue);
+
+                                            // Định dạng giá trị thành chuỗi với dấu chấm cách 3 số và thêm "VND"
+                                            const formattedPrice =numericPrice.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+
+                                            // Gán giá trị đã format lại vào phần tử
+                                            priceElement.textContent = (parseFloat(formattedPrice) * 1000).toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }) ;
+                                        } else {
+                                            priceElement.textContent = "Giá không hợp lệ";
+                                            console.error("Giá trị không hợp lệ:", cleanedValue);
+                                        }
+                                    });
+                                });
+
+                            </script>
+                            <p class="mb-3" th:text="${product.productDescription}"></p>
+
+                            <!-- Quantity buttons -->
+                            <div class="d-flex align-items-center mb-3">
+                                <button type="button" class="btn-decrease" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="text" class="form-control text-center comboQuantity" value="0" oninput="validateInput(this);" style="width: 60px;">
+                                <button type="button" class="btn-increase" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+
+                            <div>
+                                <h6 class="mb-2">Tổng tiền:</h6>
+                                <div class="highlight comboTotalAmount" style="font-size: 1.5rem; font-weight: bold;">0 đ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <h6 class="mb-2">Tổng tiền sản phẩm:</h6>
+                <div id="comboTotalAmount1" style="font-size: 1.5rem; font-weight: bold;">0 đ</div>
+
+                <form id="bookingForm" action="/booking/confirmBooking" method="POST">
+                    <div th:each="showtime : ${showtimes}">
+                        <input type="hidden" name="showtimeId" th:value="${showtime.showtimeId}"/>
+                        <!-- Thêm input ẩn cho showtimeId -->
+                        <input type="hidden" id="selectedSeats" name="selectedSeats">
+                        <input type="hidden" id="products" name="products">
+                    </div>
+
+                    <button type="button" onclick="submitBooking(this)" class="btn btnXacNhan">Xác Nhận</button>
+                </form>
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Khi mở modal, reset các giá trị về 0
+        $('#comboModal').on('show.bs.modal', function () {
+            $('.comboQuantity').val(0);
+            $('.comboTotalAmount').text('0 VND');
+            $('#comboTotalAmount1').text('0 VND');
+        });
+    });
+</script>
+<!-- modal -->
+<div th:replace="userViews/footer:: footer"></div>
+
+<script src="/slider_1-main/js/datve2.js"></script>
+<script src="/slider_1-main/js/help.js"></script>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+
+<!-- Bootstrap Bundle (bao gồm cả Popper.js) -->
+<script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-5CmFjo1L6U14pT30F5gtuBz5HpUQxYjqTx1B4wRIPbDY6N0YcSeYFyj0u2iHtBmu"
+        crossorigin="anonymous">
+</script>
+
+<!-- SockJS và Stomp.js -->
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.5.1/dist/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+</body>
+
+</html>

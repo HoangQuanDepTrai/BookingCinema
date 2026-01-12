@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Không tìm thấy phim - For The Love</title>
+<link rel="icon" href="/slider_1-main/image/ok.png" type="image/png">
+<link rel="stylesheet" href="/slider_1-main/css/style.css">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+	crossorigin="anonymous">
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+	integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+	crossorigin="anonymous"></script>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+	rel="stylesheet">
+	<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body >
+	<div th:replace="userViews/header:: .navbar"></div>
+	<div class="error-page">
+    <div class="error-container">
+        <div class="error-illustration">
+            <img src="https://t3.ftcdn.net/jpg/03/31/16/64/360_F_331166416_Il6ibcT6lTAXmZ4nj4zE145vtFYAdLkm.jpg" alt="404 Illustration">
+        </div>
+        <h1 class="error-title">Ooops!</h1>
+        <p class="error-description">Rất tiếc! Chúng tôi không tìm thấy phim mà bạn đang tìm kiếm rồi</p>
+        <a href="/" class="error-btn">Về trang chủ</a>
+    </div>
+</div>
+	
+	  
+
+<style>
+    .error-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin-top:20px;
+    background-color:white;
+    color: #333;
+    padding: 0 20px; /* Đảm bảo giao diện đẹp trên màn hình nhỏ */
+}
+
+.error-container {
+    text-align: center;
+ border: 2px solid #ccc; /* Đường viền xám nhạt */
+    padding: 20px; /* Khoảng cách bên trong khung */
+    border-radius: 10px; /* Bo góc cho khung */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Hiệu ứng đổ bóng */
+    max-width: 600px; /* Giới hạn chiều rộng */
+    margin: 20px auto; /* Canh giữa trên trang */    
+    max-width: 800px;
+}
+/* Hiệu ứng hình ảnh */
+
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Tiêu đề giữ nguyên */
+.error-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff3d49;
+    margin: 20px 0;
+}
+
+/* Hiệu ứng nút chuyển màu */
+.error-btn {
+    background: #ff3d49;
+    transition: background-color 0.3s ease;
+}
+
+.error-btn:hover {
+    background: #bd081c;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Hiệu ứng fade-in tổng thể */
+.error-container {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-container img {
+    width: 100%;
+    max-width: 400px;
+}
+
+.error-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff3d49;
+    margin: 20px 0;
+}
+
+.error-description {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: black;
+}
+
+.error-btn {
+    text-decoration: none;
+    font-size: 16px;
+    color: #fff;
+    background-color: #ff3d49;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.error-btn:hover {
+    background-color: #bd081c;
+    
+    color:white;
+}
+
+.error-illustration {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.error-illustration img {
+    max-width: 100%;
+    height: auto;
+}
+    
+    </style>
+<div style="margin-top:-65px"></div>
+	<div th:replace="userViews/footer:: footer"></div>
+	
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+	<script src="/slider_1-main/js/help.js"></script>
+	<script src="/slider_1-main/js/search.js"></script>
+</body>
+</html>
